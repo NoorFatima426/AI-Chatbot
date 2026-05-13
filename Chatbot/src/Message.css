@@ -1,0 +1,251 @@
+/* =========================
+   BODY
+========================= */
+
+body {
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  font-family: Arial, sans-serif;
+}
+
+/* Welcome Screen */
+.welcome {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -60%);
+  text-align: center;
+  color: white;
+  pointer-events: none;
+  background: rgba(255,255,255,0.15);
+  padding: 20px 30px;
+  border-radius: 20px;
+  backdrop-filter: blur(10px);
+}
+
+.welcome h1 {
+  font-size: 32px;
+  margin-bottom: 8px;
+  font-weight: bold;
+}
+
+.welcome p {
+  font-size: 14px;
+  opacity: 0.9;
+}
+
+
+/* MAIN CONTAINER */
+
+.main-container {
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+
+  background: linear-gradient(135deg, #84dcc6, #95a3ff);
+
+  overflow: hidden;
+}
+
+/*HEADER*/
+
+.header {
+  padding: 18px 24px;
+
+  color: white;
+  font-size: 20px;
+  font-weight: bold;
+
+  background: rgba(255,255,255,0.12);
+  backdrop-filter: blur(10px);
+
+  border-bottom: 1px solid rgba(255,255,255,0.15);
+}
+
+/*MESSAGE AREA */
+
+.msg-div {
+  flex: 1;
+
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+
+  padding: 18px;
+
+  overflow-y: auto;
+  overflow-x: hidden;
+
+  scroll-behavior: smooth;
+}
+
+/* COMMON MESSAGE */
+
+.user,
+.bot {
+  position: relative;
+
+  padding: 12px 16px;
+
+  border-radius: 18px;
+
+  width: fit-content;
+  max-width: 55%;
+
+  line-height: 1.5;
+  font-size: 13.5px;
+
+  word-break: break-word;
+
+  animation: fadeIn 0.25s ease;
+}
+
+/* USER MESSAGE */
+
+.user {
+  align-self: flex-end;
+
+  background: #4b91f1;
+  color: white;
+
+  border-bottom-right-radius: 5px;
+}
+
+/* BOT MESSAGE*/
+
+.bot {
+  align-self: flex-start;
+
+  background: #f1f1f1;
+  color: #333;
+
+  border-bottom-left-radius: 5px;
+}
+
+/*TIME */
+
+.msg-time {
+  font-size: 11px;
+
+  margin-top: 6px;
+
+  opacity: 0.7;
+
+  text-align: right;
+}
+
+/*DELETE BUTTON*/
+
+.delete-btn {
+  position: absolute;
+
+  top: 50%;
+  right: 10px;
+
+  transform: translateY(-50%);
+
+  border: none;
+  background: rgba(0,0,0,0.6);
+
+  color: white;
+
+  width: 28px;
+  height: 28px;
+
+  border-radius: 50%;
+
+  cursor: pointer;
+
+  opacity: 0;
+  transition: 0.2s ease;
+}
+
+/* SHOW ONLY ON HOVER */
+
+.user:hover .delete-btn,
+.bot:hover .delete-btn {
+  opacity: 1;
+}
+
+/* HOVER EFFECT */
+
+.delete-btn:hover {
+  transform: translateY(-50%) scale(1.08);
+
+  background: crimson;
+}
+
+/*INPUT AREA*/
+
+.input-container {
+  display: flex;
+  gap: 10px;
+
+  padding: 12px;
+
+  background: rgba(255,255,255,0.15);
+
+  backdrop-filter: blur(10px);
+}
+
+/* INPUT */
+
+.input-container input {
+  flex: 1;
+
+  padding: 14px 18px;
+
+  border: none;
+  outline: none;
+
+  border-radius: 30px;
+
+  font-size: 13.5px;
+}
+
+/* BUTTON */
+
+.input-container button {
+  border: none;
+
+  padding: 12px 20px;
+
+  border-radius: 30px;
+
+  background: #4b91f1;
+  color: white;
+
+  cursor: pointer;
+
+  transition: 0.2s ease;
+}
+
+.input-container button:hover {
+  transform: scale(1.05);
+}
+
+/* SCROLLBAR*/
+
+.msg-div::-webkit-scrollbar {
+  width: 5px;
+}
+
+.msg-div::-webkit-scrollbar-thumb {
+  background: rgba(255,255,255,0.4);
+  border-radius: 20px;
+}
+
+/*ANIMATION */
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
